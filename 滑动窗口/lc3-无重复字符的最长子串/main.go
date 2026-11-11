@@ -3,19 +3,24 @@ package main
 import "fmt"
 
 func lengthOfLongestSubstring(s string) int {
+	left, right := 0, 0
 	res := 0
 
-	left, right := 0, 0
-	hashMap := make(map[byte]int)
-	for left <= right && right < len(s) {
-		if _, exists := hashMap[s[right]]; !exists {
-			hashMap[s[right]] = right
+	idxs := [128]int{}
+	for i := range 128 {
+		idxs[i] = -1
+	}
+
+	for right < len(s) {
+		if idxs[s[right]] == -1 {
+			idxs[s[right]] = right
 		} else {
-			for ; left < hashMap[s[right]]+1; left++ {
-				delete(hashMap, s[left])
+			for ; left < idxs[s[right]]+1; left++ {
+				idxs[s[left]] = -1
 			}
-			hashMap[s[right]] = right
+			idxs[s[right]] = right
 		}
+
 		res = max(res, right-left+1)
 		right++
 	}
