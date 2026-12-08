@@ -1,23 +1,23 @@
 package main
 
-type TreeNode struct {
-	Val   int
-	Left  *TreeNode
-	Right *TreeNode
-}
+import template "leetcode-notes/template/bitree"
 
-func diameterOfBinaryTree(root *TreeNode) (ans int) {
-	var dfs func(*TreeNode) int
-	dfs = func(node *TreeNode) int {
+func diameterOfBinaryTree(root *template.TreeNode) int {
+	res := 0
+
+	var dfs func(*template.TreeNode) int
+	dfs = func(node *template.TreeNode) int {
 		if node == nil {
 			return 0
 		}
-		lLen := dfs(node.Left)
-		rLen := dfs(node.Right)
-		ans = max(ans, lLen+rLen) // 两条链拼成路径
-		return max(lLen, rLen) + 1
+
+		l := dfs(node.Left)
+		r := dfs(root.Right)
+		res = max(res, l+r)
+
+		return max(l, r) + 1
 	}
 
 	dfs(root)
-	return
+	return res
 }
