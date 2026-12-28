@@ -6,34 +6,24 @@ import (
 
 func findAnagrams(s string, p string) []int {
 	res := []int{}
-	n, m := len(s), len(p)
-	if n < m {
-		return res
-	}
-
 	var sCnt, pCnt [26]int
+	pLen := len(p)
 
-	// 统计 p 和 s 的第一个窗口
-	for i := 0; i < m; i++ {
+	for i := range pLen {
 		pCnt[p[i]-'a']++
-		sCnt[s[i]-'a']++
 	}
 
-	// 判断第一个窗口
-	if sCnt == pCnt {
-		res = append(res, 0)
-	}
-
-	// 滑动窗口
-	for right := m; right < n; right++ {
-		left := right - m
-
-		sCnt[s[left]-'a']--  // 移出左边字符
-		sCnt[s[right]-'a']++ // 加入右边字符
-
-		if sCnt == pCnt {
-			res = append(res, left+1)
+	left, right := 0, 0
+	for right < len(s) {
+		if left < right-pLen+1 {
+			sCnt[s[left]-'a']--
+			left++
 		}
+		sCnt[s[right]-'a']++
+		if sCnt == pCnt {
+			res = append(res, left)
+		}
+		right++
 	}
 
 	return res
